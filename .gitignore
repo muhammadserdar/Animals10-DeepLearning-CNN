@@ -1,0 +1,23 @@
+# Ignore heavy dataset images (prevents GitHub 100MB limit errors)
+dataset/cane/
+dataset/cavallo/
+dataset/elefante/
+dataset/farfalla/
+dataset/gallina/
+dataset/gatto/
+dataset/mucca/
+dataset/pecora/
+dataset/ragno/
+dataset/scoiattolo/
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# Model checkpoint weights (if larger than 100MB)
+*.pth
+*.pt

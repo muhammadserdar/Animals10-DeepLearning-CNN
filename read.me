@@ -1,0 +1,56 @@
+# Animals-10 Image Classification - Deep Learning Project
+
+A deep learning project implementing a custom 4-block Convolutional Neural Network (`DeepAnimalCNN`) built from scratch in PyTorch to classify natural animal images across 10 classes, benchmarked against a fine-tuned ResNet-18 model.
+
+---
+
+## 1. Project Overview
+
+* **Dataset:** Animals-10 (~26,179 images across 10 classes)
+* **Input Resolution:** 224 × 224 × 3
+* **Data Split:** Stratified 70% Training / 15% Validation / 15% Test
+* **Execution Environment:** Developed, trained, and evaluated under GPU acceleration via Kaggle / Google Colab notebooks.
+* **Custom CNN Test Accuracy:** **87.53%** (Trained from scratch)
+* **Baseline (ResNet-18 Benchmark):** **97.51%** (97.68% with TTA)
+
+### 10 Animal Categories
+1. `cane` (Dog) | 2. `cavallo` (Horse) | 3. `elefante` (Elephant) | 4. `farfalla` (Butterfly) | 5. `gallina` (Chicken)
+6. `gatto` (Cat) | 7. `mucca` (Cow) | 8. `pecora` (Sheep) | 9. `ragno` (Spider) | 10. `scoiattolo` (Squirrel)
+
+---
+
+## 2. Directory Structure
+
+```text
+DeepLearningProject/
+│
+├── dataset/                                        # Animals-10 class image folders
+│   ├── cane/
+│   ├── cavallo/
+│   ├── elefante/
+│   ├── farfalla/
+│   ├── gallina/
+│   ├── gatto/
+│   ├── mucca/
+│   ├── pecora/
+│   ├── ragno/
+│   └── scoiattolo/
+│
+├── notebooks/                                      # Experiment & evaluation notebooks
+│   ├── baseline.augmentation.regularization.ipynb  # Ablation studies (data augmentation & regularization)
+│   └── finalized-deeplearningproject.ipynb          # Main proposed 4-block CNN pipeline & final metrics
+│
+├── results/                                        # Experimental metrics, curves & diagnostic plots
+│   ├── accuracy per class.png                      # Per-class accuracy distribution
+│   ├── per-class.png                               # Detailed per-class precision/recall breakdown
+│   ├── confusion matrix.png                        # Final 10-class test set confusion matrix
+│   ├── customcnn+4blocks.png                       # 4-block CNN training vs. validation loss curve
+│   ├── the final graph.png                         # Final consolidated training dynamics plot
+│   ├── baseline-leakyreluvsrelu.png                # Activation function ablation analysis
+│   ├── baseline+augmentation2conv.png              # Early baseline augmentation comparison
+│   ├── mastercnn+regularized+3blocks.png           # 3-block regularized architecture experiment
+│   └── masterncnn+reg+3blocks+200epochs.png        # Long-run training convergence experiment
+│
+├── main.py                                         # Modular PyTorch pipeline (Dataset, Model, Training, Eval)
+├── translate.py                                    # Italian-to-English label translation utility
+└── read.me                                         # Project setup & execution guide
